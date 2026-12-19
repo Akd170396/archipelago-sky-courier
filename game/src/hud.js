@@ -106,15 +106,18 @@ function drawFlightData(ctx, state) {
 }
 
 function drawMissionPanel(ctx, state) {
-  panel(ctx, 18, 16, 300, 118, 0.62);
+  panel(ctx, 18, 16, 300, 142, 0.62);
   label(ctx, "ARCHIPELAGO SKY COURIER", 34, 44, 16, GOLD, "left", 900);
   label(ctx, objectiveText(state), 34, 72, 17, INK, "left", 800);
   const mins = Math.floor(state.time / 60);
   const secs = Math.round(state.time % 60).toString().padStart(2, "0");
-  label(ctx, `Score ${state.score.toLocaleString("en-US")}   ·   ${mins}:${secs}   ·   ${state.mission.name}`, 34, 100, 15, DIM, "left", 700);
+  label(ctx, `Score ${state.score.toLocaleString("en-US")}   ·   ${mins}:${secs}`, 34, 100, 15, DIM, "left", 700);
+  const windKt = Math.round(Math.abs(Math.sin(state.windPhase * 0.35)) * state.mission.wind * 22);
+  const windDir = Math.sin(state.windPhase * 0.35) >= 0 ? "→" : "←";
+  label(ctx, `Wind ${windDir} ${windKt} kt`, 302, 100, 14, windKt > 14 ? "#ffb35c" : DIM, "right", 800);
   // Ring pips.
   RINGS.forEach((ring, i) => {
-    const x = 44 + i * 30, y = 118;
+    const x = 44 + i * 30, y = 132;
     ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2);
     ctx.fillStyle = i < state.ring ? "#7ae0a3" : i === state.ring ? GOLD : "rgba(255,255,255,0.22)";
     ctx.fill();
