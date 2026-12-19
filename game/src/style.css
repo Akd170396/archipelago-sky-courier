@@ -1,0 +1,8 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #07182b; }
+body { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+#stage { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #173f63, #04101f 72%); }
+#sky { width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); display: block; cursor: crosshair; box-shadow: 0 24px 90px rgba(0,0,0,.55); }
+#fallback { display: none; color: #dff4ff; padding: 24px; text-align: center; }
+canvas:focus { outline: 3px solid #ffd166; outline-offset: -3px; }
